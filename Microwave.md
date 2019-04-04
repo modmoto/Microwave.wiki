@@ -1,0 +1,1 @@
+Microwave is a Framework for Eventsourcing and CQRS that lets you implement your domain and not have you worried about distributing your domain events or storing them. It also offers a basic UI to discover your services and keep an eye on the distributed events and service to service dependencies
