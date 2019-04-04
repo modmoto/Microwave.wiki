@@ -1,0 +1,41 @@
+First Install the needed Microwave nuget:
+```
+dotnet add package Microwave
+```
+
+To register all Microwave dependencies for the write side, use this in the startup:
+
+```
+using Microwave;
+using Microwave.Application;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    ...
+    var config = new MicrowaveConfiguration{
+        new Uri("http://localhost:5000"), // this is me
+        new Uri("http://localhost:5002")  // this is another service
+    }
+    
+    services.AddMicrowave(config);
+}
+```
+
+You can pass a `MicrowaveConfiguration` class to configure microwave (such as Databaselocations) and most 
+importantly, you have to give Microwave the URIs to the other services, so it can start discovering the 
+other services. It will call the services and ask what events they are providing, so it can start the async handling 
+processes.
+
+and the assembly containing the ReadModels/Querries. Also you have to start Microwave with this in the builder section:
+
+```
+public void Configure(IApplicationBuilder app)
+{
+    ...
+    app.RunMicrowaveQueries();
+}
+```
+
+Now you should be able to start the services and the read side will update when something on the write side happens, provided you defined some handlers. Of course you can implement the read side on the write side, too.
+
+The Packages are also available in smaller chunks, like Microwave.Eventstores, Microwave.Domain, etc. if you want them to be used in other projects, that are not in the Host.
