@@ -3,7 +3,7 @@ First Install the needed Microwave nuget:
 dotnet add package Microwave
 ```
 
-To register all Microwave dependencies for the write side, use this in the startup:
+To register all Microwave dependencies use this in the startup:
 
 ```
 using Microwave;
@@ -23,7 +23,7 @@ public void ConfigureServices(IServiceCollection services)
 
 You can pass a `MicrowaveConfiguration` class to configure microwave (such as Databaselocations) and most 
 importantly, you have to give Microwave the URIs to the other services, so it can start discovering the 
-other services. It will call the services and ask what events they are providing, so it can start the async handling 
+other services by itself. It will call the services and ask what events they are providing, so it can start the async handling 
 processes.
 
 and the assembly containing the ReadModels/Querries. Also you have to start Microwave with this in the builder section:
