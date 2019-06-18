@@ -9,9 +9,9 @@ The DomainValidaitionException wants some errors that are being transferred thro
 
 ## Result Objects
 
-There are result objects, that can be used for repositories or methods on entities to return if something worked or not. The results all have static creation methods and should be self explanatory. Use them to not throw exceptions and have a cleaner programmflow. Resuls are:
+There are result objects, that can be used for repositories or methods on entities to return if something worked or not. The results all have static creation methods. You can pass a string, an enum or an error class to define the keys that are being parsed by the web api once the exception is thrown. Resuls are:
 
-* DomainValidationResult (cotains created DomainEvents or Errors)
+* DomainValidationResult (contains created DomainEvents or Errors)
 * Ok
 * NotFound
 * ConcurrencyViolated
