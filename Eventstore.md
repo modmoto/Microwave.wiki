@@ -4,6 +4,26 @@ The `EventStore` is your persistance layer that offers saving DomainEvents and r
 
 To append DomainEvents to the `EventStore` you have to implement the `IDomainEvent` interface on your DomainEvents. The interface forces you to implement the property `EntityId` so the eventstore can assign the events to the entity. Everything else is up to your choice. The `EventStore` also generates upcounting versions for the DomainEvents. The Identity class is a base class that has two implementations: `StringIdentity` and `GuidIdentity`. You can create them with a string or an guid on the static create method. Equals and == are overwritten so you can use them just like a string or a guid and the eventstore can handle both of them. As Microwave defines Modelbinders and Formatters for those types, they feel like strings/guid regarding the webapi. For more see the chapters below. I found myself using the `StringIdentity` to give an id in a specific scenario more context.
 
+A example immutable implementation could be:
+
+
+```
+public class UserCreatedEvent : IDomainEvent
+{
+    public UserCreatedEvent(
+        GuidIdentity userId,
+        string name)
+    {
+        Name = name;
+    }
+
+    public GuidIdentity UserId { get; }
+    public Identity EntityId => UserId;
+    public string Name { get; }
+}
+
+```
+
 ## IApply/Entities
 
 To Load an entity the Entity has to implement the Interface `IApply` wich takes a list of DomainEvents and forces you to apply them to your entity. There is a class `Entity` that implements the `IApply` method in a way, so the entity applies the DomainEvent to the Method that has to be implemented with `IApply<T>`. Reflection is used so you might want to do it on your own, if you run into performance issues. Example:
