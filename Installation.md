@@ -1,4 +1,4 @@
-First Install the needed Microwave nuget:
+First install the Microwave nuget package:
 ```
 dotnet add package Microwave
 ```
@@ -7,7 +7,6 @@ To register all Microwave dependencies use this in the startup:
 
 ```
 using Microwave;
-using Microwave.Application;
 
 public void ConfigureServices(IServiceCollection services)
 {
@@ -23,10 +22,9 @@ public void ConfigureServices(IServiceCollection services)
 
 You can pass a `MicrowaveConfiguration` class to configure microwave (such as Databaselocations) and most 
 importantly, you have to give Microwave the URIs to the other services, so it can start discovering the 
-other services by itself. It will call the services and ask what events they are providing, so it can start the async handling 
-processes.
+other services by itself. It will call the services and ask what events they are providing, so it can start the async handling processes.
 
-and the assembly containing the ReadModels/Querries. Also you have to start Microwave with this in the builder section:
+Also you have to start Microwave with this in the builder section:
 
 ```
 public void Configure(IApplicationBuilder app)
@@ -38,7 +36,27 @@ public void Configure(IApplicationBuilder app)
 
 Now you should be able to start the services and the read side will update when something on the write side happens, provided you defined some handlers. Of course you can implement the read side on the write side, too.
 
-The Packages are also available in smaller chunks, like Microwave.Eventstores, Microwave.Domain, etc. if you want them to be used in other projects, that are not in the Host.
+The Packages are also available in smaller chunks, like Microwave.Eventstores, Microwave.Domain, etc. if you want them to be used in other projects.
 
 ## Database
 Microwave uses mongodb as the database and you can define the connectionstring or name in the `MicrowaveConfiguration` classes.
+
+## Microwave UI
+To use the microwave UI, install the nuget Package "Microwave.UI" and register it in the startup class.
+
+```
+using Microwave;
+using Microwave.UI;
+
+public void ConfigureServices(IServiceCollection services)
+{
+    ...
+    services.AddMicrowaveUI();
+}
+
+public void Configure(IApplicationBuilder app)
+{
+    ...
+    app.UseMicrowaveUI();
+}
+```
