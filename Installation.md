@@ -43,6 +43,9 @@ Microwave uses mongodb as the database and you can define the connectionstring o
 
 ## Microwave UI
 To use the microwave UI, install the nuget Package "Microwave.UI" and register it in the startup class.
+```
+dotnet add package Microwave.UI
+```
 
 ```
 using Microwave;
