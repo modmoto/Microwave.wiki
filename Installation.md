@@ -3,6 +3,11 @@ First install the Microwave nuget package:
 dotnet add package Microwave
 ```
 
+Then install the nuget package to choose which persistence you want to use. Right now only mongodb is supported.
+```
+dotnet add package Microwave.Persistence.MongoDb.Extensions
+```
+
 To register all Microwave dependencies use this in the startup:
 
 ```
@@ -17,8 +22,7 @@ public void ConfigureServices(IServiceCollection services)
         new Uri("http://localhost:5002")  // this is another service
     }
     
-    services.AddMicrowave(config, new MongoDbPersistenceLayer()); // here you can choose the type of persistence, only
-    mongodb is supported right now
+    services.AddMicrowave(config, new MongoDbPersistenceLayer());
 }
 ```
 
