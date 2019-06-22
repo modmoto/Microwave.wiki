@@ -7,6 +7,7 @@ To register all Microwave dependencies use this in the startup:
 
 ```
 using Microwave;
+using Microwave.Persistence.MongoDb.Extensions;
 
 public void ConfigureServices(IServiceCollection services)
 {
@@ -16,7 +17,8 @@ public void ConfigureServices(IServiceCollection services)
         new Uri("http://localhost:5002")  // this is another service
     }
     
-    services.AddMicrowave(config);
+    services.AddMicrowave(config, new MongoDbPersistenceLayer()); // here you can choose the type of persistence, only
+    mongodb is supported right now
 }
 ```
 
