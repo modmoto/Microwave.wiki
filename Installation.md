@@ -50,7 +50,9 @@ The Packages are also available in smaller chunks, like Microwave.Eventstores, M
 Microwave uses mongodb as the database and you can define the connectionstring or name in the `MicrowaveConfiguration` classes.
 
 ## Microwave UI
-To use the microwave UI, install the nuget Package "Microwave.UI" and register it in the startup class.
+To use the microwave UI, install the nuget Package "Microwave.UI" and register it in the startup class. You also have
+ to set the compatibility version to 2.1 or 2.2 to make the UI work. For some odd reason 2.0 does not work and the UI
+  routes will always return a 404.
 ```
 dotnet add package Microwave.UI
 ```
@@ -61,6 +63,8 @@ using Microwave.UI;
 
 public void ConfigureServices(IServiceCollection services)
 {
+    services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2); // 2.1 or 2.2 is needed
+
     ...
     services.AddMicrowaveUI();
 }
