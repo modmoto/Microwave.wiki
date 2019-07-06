@@ -63,7 +63,8 @@ using Microwave.UI;
 
 public void ConfigureServices(IServiceCollection services)
 {
-    services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2); // 2.1 or 2.2 is needed
+    services.AddMvc()
+        .SetCompatibilityVersion(CompatibilityVersion.Version_2_2); // 2.1 or 2.2 is needed
 
     ...
     services.AddMicrowaveUI();
