@@ -1,6 +1,6 @@
 Microwave supports distributed systems and you can subscribe to events from any service with just implementing an interface. Microwave will get the events, put them in the handling classes and saves the location where you left of, in case a service is unavailable or an error occurs during the event handling on the client side.
 
-## Reacting to Events happening in the Domain
+## Subscribing to Domain Events
 
 If you want to react to DomainEvents in your Domain, to trigger other processes, you can do this by implementing the `IHandleAsync` interface in a class. You will have to implement a method that will receive the event as soon as it happens in the Domain. This all happens asynchronouse, so the emitting thread is not blocked by your handling. A handler could look like this:
 
@@ -25,9 +25,15 @@ Using the `IHandleAsync` is usually useful when updating your write or read mode
 
 ## ReadModels and Querries
 
-Microwave has ReadModels and Querries that can be used to create a querry service that is independent from the write side and therefore can be run in parallel. There are two main differences between Querries and ReadModels: ReadModels can be retrieved with and Identity and Querries are retrieved by their classname. For example you can have a ReadModel that represents a UserReadModel that can be retrieved by the UserId and a Querry could be the Top 10 Most Active Users in the Domain.
+Microwave has ReadModels and Querries that can be used to create a querry service that is independent from the write 
+side and therefore can be run in parallel. There are two main differences between Querries and ReadModels: ReadModels
+ can be retrieved with an Identity and Querries are retrieved by their classname. For example you can have a 
+ ReadModel that represents a `UserReadModel` that can be retrieved by the UserId and a Querry could be the Top 10 Most
+  Active Users in the Domain.
 
-To add a Querry, inherit from `Querry` and implement the `IHandle` Interface to register the Querry to the specific DomainEvent. A Querry could look like this:
+### Querries
+To add a Querry, inherit from `Querry` and implement the `IHandle` Interface to register the Querry to the specific 
+DomainEvent. A Querry could look like this:
 
 ```
 public class UserCounterQuerry : Querry, IHandle<UserCreatedEvent>
@@ -41,23 +47,36 @@ public class UserCounterQuerry : Querry, IHandle<UserCreatedEvent>
 }
 ```
 
-To add a ReadModel inherit from `ReadModel` and also implement `IHandle` accordingly. The only difference is that you have to define when Microwave should create this ReadModel by overriding the `GetsCreatedOn` method. After the creation Mircowave tracks the ReadModel and updates it when new events emerge. The Readmodel also has a Version that is being updated alongside with the write side, so you can call the write side with the eventual consistent version. The version is also updated, when the event is not porcessed by the ReadModel. A ReadModel could look like this:
+### Readmodels
+To add a ReadModel inherit from `ReadModel` and also implement `IHandle` accordingly. The only difference is that
+you have to define when Microwave should create this ReadModel by overriding the `GetsCreatedOn` method. After the 
+creation Microwave tracks the ReadModel and updates it when new events emerge. The Readmodel also has a version that
+ is being updated alongside with the write side, so you can call the write side with the eventual consistent version.
+  If you want to version to be passed in the function, to save it directly in the readmodel or do something else with
+   it, implement the `IHandleVersioned` interface and Microwave will also pass the version of the domain event.
+  The version is also updated, when the event is not processed by the ReadModel. For example the entity could create 
+  another event `UserDeletedEvent` but as there is no `IHandle` implemented, the event get skipped but the version 
+  will still be updated. 
+  A ReadModel could look like this:
 
 ```
-public class UserReadModel : ReadModel, IHandle<UserCreatedEvent>, IHandle<UserChangedNameEvent>
+public class UserReadModel : ReadModel, IHandle<UserCreatedEvent>, IHandleVersioned<UserChangedNameEvent>
 {
     public void Handle(UserCreatedEvent domainEvent)
     {
         Id = domainEvent.EntityId;
     }
 
-    public void Apply(UserChangedNameEvent domainEvent)
+    public void Apply(UserChangedNameEvent domainEvent, long version)
     {
         Name = domainEvent.Name;
+        InnerVersion = version;
     }
 
     public Identity Id { get; private set; }
     public string Name { get; private set; }
+    public long InnerVersion { get; private set; }
+    
     public override Type GetsCreatedOn => typeof(UserCreatedEvent);
 }
 ```
