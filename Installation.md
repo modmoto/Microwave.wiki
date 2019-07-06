@@ -29,8 +29,7 @@ public void ConfigureServices(IServiceCollection services)
 You should pass a `MicrowaveConfiguration` class to configure microwave by giving Microwave the URIs to
 the other services, so it can start discovering the servicenetwork by itself. It will call the services and ask what
 events they are providing, so it can start the async handling processes. By passing a "IPersistenceLayer" you tell
-microwave which persistence system it has to use. In the constructor of the Persistencelayer you can pass some details
-for the used database, such as connectionstring or datbase name.
+microwave which persistence system it has to use. 
 
 Also you have to start Microwave with this in the builder section:
 
@@ -47,7 +46,10 @@ Now you should be able to start the services and the read side will update when 
 The Packages are also available in smaller chunks, like Microwave.Eventstores, Microwave.Domain, etc. if you want them to be used in other projects.
 
 ## Database
-Microwave uses mongodb as the database and you can define the connectionstring or name in the `MicrowaveConfiguration` classes.
+To choose a database type you have to pass a `IPersistenceLayer` to the extension method when registering microwave. 
+Right now there is a Adapter for MongoDb which comes with a class `MongoDbPersistenceLayer` that can be used register
+ the MongoDb dependencies. In the constructor of the `MongoDbPersistenceLayer` you can pass details for the used database, 
+ such as connectionstring and datbase name. If nothing is passed, Microwave writes in the default database.
 
 ## Microwave UI
 To use the microwave UI, install the nuget Package "Microwave.UI" and register it in the startup class. You also have
