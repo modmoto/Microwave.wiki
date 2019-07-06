@@ -82,7 +82,6 @@ public class UserReadModel : ReadModel, IHandle<UserCreatedEvent>, IHandleVersio
 ```
 
 ### Loading Querries and Readmodels
-To load the Querries and ReadModels there are two Repositories `IQuerryRepository` and `IReadModelRepository` that offer functionality to load and update Querries/Readmodels. You can use them to update Querries or Readmodels inside a IHandleAsync by yourself, if you need to.
-
-
-The Locations are optional, if they are not provided, Microwave will try to get the events from the `DefaultDomainEventLocation`, wich is the uri provided in the constructor.
+To load the Querries and ReadModels there is a `IReadModelRepository` that 
+offer functionality to load and update Querries/Readmodels. Inject it and you can use it to update Querries or 
+Readmodels inside a `IHandleAsync` by yourself, if you need to.
