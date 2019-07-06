@@ -26,9 +26,11 @@ public void ConfigureServices(IServiceCollection services)
 }
 ```
 
-You can pass a `MicrowaveConfiguration` class to configure microwave (such as Databaselocations) and most 
-importantly, you have to give Microwave the URIs to the other services, so it can start discovering the 
-other services by itself. It will call the services and ask what events they are providing, so it can start the async handling processes.
+You should pass a `MicrowaveConfiguration` class to configure microwave by giving Microwave the URIs to
+the other services, so it can start discovering the servicenetwork by itself. It will call the services and ask what
+events they are providing, so it can start the async handling processes. By passing a "IPersistenceLayer" you tell
+microwave which persistence system it has to use. In the constructor of the Persistencelayer you can pass some details
+for the used database, such as connectionstring or datbase name.
 
 Also you have to start Microwave with this in the builder section:
 
