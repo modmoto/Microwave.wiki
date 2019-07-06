@@ -5,14 +5,14 @@ dotnet add package Microwave
 
 Then install the nuget package to choose which persistence you want to use. Right now only mongodb is supported.
 ```
-dotnet add package Microwave.Persistence.MongoDb.Extensions
+dotnet add package Microwave.Persistence.MongoDb
 ```
 
 To register all Microwave dependencies use this in the startup:
 
 ```
 using Microwave;
-using Microwave.Persistence.MongoDb.Extensions;
+using Microwave.Persistence.MongoDb;
 
 public void ConfigureServices(IServiceCollection services)
 {
